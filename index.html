@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nitesh Kumar | Senior Specialist - Data Sciences & GenAI Leader</title>
+    <!-- Google Fonts & FontAwesome for Tech Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-main: #0B0F19;
+            --bg-card: #151D30;
+            --bg-nav: #0E1626;
+            --text-main: #E2E8F0;
+            --text-muted: #94A3B8;
+            --accent-glow: #00F2FE;
+            --accent-matrix: #4FACFE;
+            --border-color: #24324F;
+            --font-sans: 'Inter', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Webkit Scrollbars */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-main);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-glow);
+        }
+
+        /* --- Header / Navigation --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(14, 22, 38, 0.9);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-family: var(--font-mono);
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--text-main);
+            text-decoration: none;
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: var(--accent-glow);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--accent-glow);
+        }
+
+        /* --- Main Layout Grid --- */
+        .wrapper {
+            max-width: 1200px;
+            margin: 80px auto 0 auto;
+            padding: 2rem;
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 3rem;
+        }
+
+        /* --- Sidebar (Profile Summary) --- */
+        aside {
+            position: sticky;
+            top: 120px;
+            height: calc(100vh - 160px);
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .profile-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .profile-card h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 0.5rem;
+        }
+
+        .profile-card .title {
+            font-family: var(--font-mono);
+            color: var(--accent-glow);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-info {
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border-color);
+            padding-top: 1.5rem;
+            color: var(--text-muted);
+        }
+
+        .contact-info i {
+            color: var(--accent-matrix);
+            width: 20px;
+        }
+
+        .contact-info a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .contact-info a:hover {
+            color: var(--accent-glow);
+        }
+
+        /* --- Main Content Section --- */
+        main {
+            display: flex;
+            flex-direction: column;
+            gap: 4rem;
+        }
+
+        section {
+            scroll-margin-top: 120px;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-family: var(--font-mono);
+            color: #FFF;
+        }
+
+        .section-title::after {
+            content: '';
+            flex-grow: 1;
+            height: 1px;
+            background: linear-gradient(90deg, var(--border-color), transparent);
+        }
+
+        .section-title i {
+            color: var(--accent-glow);
+            font-size: 1.25rem;
+        }
+
+        /* About / Executive Summary */
+        .summary-text {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            text-align: justify;
+        }
+
+        .summary-text strong {
+            color: var(--text-main);
+        }
+
+        /* Skills Grid */
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .skill-badge {
+            background: rgba(36, 50, 79, 0.4);
+            border: 1px solid var(--border-color);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            color: var(--text-main);
+            transition: all 0.3s ease;
+        }
+
+        .skill-badge:hover {
+            border-color: var(--accent-glow);
+            background: rgba(0, 242, 254, 0.05);
+            transform: translateY(-2px);
+        }
+
+        /* Projects Cards Showcase */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        .project-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 2rem;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .project-card:hover {
+            border-color: var(--accent-matrix);
+            box-shadow: 0 5px 20px rgba(79, 172, 254, 0.1);
+            transform: scale(1.01);
+        }
+
+        .project-card h3 {
+            font-size: 1.2rem;
+            color: #FFF;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .project-card h3::before {
+            content: "⚡";
+            color: var(--accent-glow);
+        }
+
+        .project-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            text-align: justify;
+        }
+
+        /* Timeline / Experience & Education */
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            position: relative;
+            border-left: 2px solid var(--border-color);
+            padding-left: 1.5rem;
+            margin-left: 0.5rem;
+        }
+
+        .timeline-item {
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: calc(-1.5rem - 7px);
+            top: 6px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--bg-main);
+            border: 2px solid var(--accent-glow);
+        }
+
+        .timeline-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 0.5rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .timeline-date {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            color: var(--accent-matrix);
+            background: rgba(79, 172, 254, 0.1);
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+        }
+
+        .timeline-role {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #FFF;
+        }
+
+        .timeline-org {
+            font-family: var(--font-mono);
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .timeline-desc {
+            list-style-type: square;
+            padding-left: 1.25rem;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .timeline-desc li::marker {
+            color: var(--accent-glow);
+        }
+
+        /* Certifications List Grid */
+        .certifications-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1rem;
+        }
+
+        .cert-card {
+            background: rgba(21, 29, 48, 0.6);
+            border: 1px solid var(--border-color);
+            padding: 1rem 1.25rem;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .cert-card i {
+            color: #FBBF24; /* Gold badge accent */
+            font-size: 1.5rem;
+        }
+
+        .cert-info h4 {
+            font-size: 0.95rem;
+            color: #FFF;
+            margin-bottom: 0.15rem;
+        }
+
+        .cert-info p {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        /* --- Footer Section --- */
+        footer {
+            border-top: 1px solid var(--border-color);
+            background: var(--bg-nav);
+            padding: 2rem;
+            text-align: center;
+            margin-top: 6rem;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-family: var(--font-mono);
+        }
+
+        /* --- Responsive Queries --- */
+        @media (max-width: 968px) {
+            .wrapper {
+                grid-template-columns: 1fr;
+            }
+            aside {
+                position: static;
+                height: auto;
+            }
+            .nav-links {
+                display: none; /* Can be expanded with dynamic JS mobile-toggle later */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Main Navigation Bar -->
+    <header>
+        <nav class="nav-container">
+            <a href="#" class="logo">NITESH_KUMAR<span>.ai</span></a>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#certifications">Certifications</a></li>
+                <li><a href="#education">Education</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Content Structural Grid Wrap -->
+    <div class="wrapper">
+        
+        <!-- Left Sidebar Sticky Panel Info -->
+        <aside>
+            <div class="profile-card">
+                <h1>Nitesh Kumar</h1>
+                <div class="title">Senior Specialist - Data Sciences</div>
+                
+                <div class="contact-info">
+                    <div><i class="fa-solid fa-envelope"></i> <a href="mailto:cse.niteshkumar@gmail.com">cse.niteshkumar@gmail.com</a></div>
+                    <div><i class="fa-solid fa-phone"></i> +91-9650720690 / 931035335</div>
+                    <div><i class="fa-brands fa-linkedin"></i> <a href="https://www.linkedin.com/in/cseniteshkumar" target="_blank">LinkedIn Profile</a></div>
+                    <div style="display: flex; align-items: flex-start;"><i class="fa-solid fa-location-dot" style="margin-top: 4px;"></i> <span>Sangam Vihar, New Delhi - 110080</span></div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Right Side Comprehensive Details Profile Contents -->
+        <main>
+            
+            <!-- About Section -->
+            <section id="about">
+                <h2 class="section-title"><i class="fa-solid fa-brain"></i> Executive Summary</h2>
+                <p class="summary-text">
+                    <strong>AI/ML/GenAI Leader with 14+ years of hands-on experience</strong> delivering enterprise GenAI and AI/ML solutions. Possess a proven track record across the full project lifecycle from RFP formulation, scalable architecture to production deployment and optimization. Drive cross-functional engineering teams, execute rapid PoCs, and directly align technical strategy with executive business goals.
+                </p>
+            </section>
+
+            <!-- Skills Section -->
+            <section id="skills">
+                <h2 class="section-title"><i class="fa-solid fa-cubes"></i> Core Competencies</h2>
+                <div class="skills-container">
+                    <span class="skill-badge">Gen AI (RAG, Chatbots, Chunking)</span>
+                    <span class="skill-badge">Agentic AI & LLM Fine-Tuning</span>
+                    <span class="skill-badge">Embeddings & Cosine Similarity</span>
+                    <span class="skill-badge">Prompt Engineering</span>
+                    <span class="skill-badge">GenAI and AI/ML Architecture Design</span>
+                    <span class="skill-badge">Deep Learning & Machine Learning</span>
+                    <span class="skill-badge">Natural Language Processing (NLP)</span>
+                    <span class="skill-badge">Time Series Analysis</span>
+                    <span class="skill-badge">Traditional Data Modelling</span>
+                    <span class="skill-badge">Statistical Analysis & Hypothesis Testing</span>
+                    <span class="skill-badge">Anomaly Detection</span>
+                    <span class="skill-badge">Data Operations (ETL, Validation, Cleaning)</span>
+                    <span class="skill-badge">Azure / GCP / Databricks</span>
+                    <span class="skill-badge">Business Consultation & Strategy (RFP, PoC)</span>
+                    <span class="skill-badge">Team Handling & Project Management</span>
+                </div>
+            </section>
+
+            <!-- Experience Section -->
+            <section id="experience">
+                <h2 class="section-title"><i class="fa-solid fa-briefcase"></i> Professional Experience</h2>
+                <div class="timeline">
+                    
+                    <!-- Role 1 -->
+                    <div class="timeline-item">
+                        <div class="timeline-meta">
+                            <span class="timeline-role">Senior Specialist - Data Sciences</span>
+                            <span class="timeline-date">Oct 2024 - Present</span>
+                        </div>
+                        <div class="timeline-org">LTIMindtree Limited, Noida, Uttar Pradesh, India (Team Size: 8-10)</div>
+                        <ul class="timeline-desc">
+                            <li><strong>Enterprise AI/ML Architecture:</strong> Architected end-to-end AI, Machine Learning, and Generative AI solutions, translating complex client Statements of Work (SoW) into scalable system blueprints and robust functional requirements.</li>
+                            <li><strong>Production Pipeline Engineering:</strong> Engineered, optimized, and integrated advanced GenAI models into production workflows, establishing high-performance data processing pipelines and seamless system integrations.</li>
+                            <li><strong>Model Lifecycle Management:</strong> Defined rigorous evaluation metrics and benchmarking frameworks to monitor model performance, driving continuous accuracy improvements.</li>
+                            <li><strong>Pre-Sales & Strategy:</strong> Authored technical RFP proposals and delivered high-impact capability pitches to secure net-new business partnerships. Managed resource loading and capacity planning across multiple project streams.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Role 2 -->
+                    <div class="timeline-item" style="margin-top: 1rem;">
+                        <div class="timeline-meta">
+                            <span class="timeline-role">Specialist - Data Sciences</span>
+                            <span class="timeline-date">July 2022 - Oct 2024</span>
+                        </div>
+                        <div class="timeline-org">LTIMindtree Limited, Noida, Uttar Pradesh, India</div>
+                        <ul class="timeline-desc">
+                            <li>Spearheaded development of Proofs of Concept (PoCs) to validate emerging technologies and accelerate execution workflows.</li>
+                            <li>Mentored cross-functional engineering team members on pipeline best practices, unblocking complex architectural bottlenecks.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Role 3 -->
+                    <div class="timeline-item">
+                        <div class="timeline-meta">
+                            <span class="timeline-role">Data Science Engineer</span>
+                            <span class="timeline-date">Dec 2018 - July 2022</span>
+                        </div>
+                        <div class="timeline-org">Intellicar Telematics Pvt. Ltd, Bengaluru, Karnataka (Team Size: 4)</div>
+                        <ul class="timeline-desc">
+                            <li><strong>Core Algorithm Development:</strong> Engineered custom predictive frameworks using time series analysis, neural networks, and deep learning.</li>
+                            <li><strong>Product Innovation:</strong> Deployed specialized IoT-driven telematics products, including fuel pilferage detection, driver behavior metrics, and battery event trackers.</li>
+                            <li><strong>Pipeline & DevOps:</strong> Built robust data orchestration loops using Python, SQL, Cassandra, Kafka, MQTT, and tailored APIs.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Role 4 -->
+                    <div class="timeline-item">
+                        <div class="timeline-meta">
+                            <span class="timeline-role">Senior Analyst</span>
+                            <span class="timeline-date">Jun 2016 - Nov 2018</span>
+                        </div>
+                        <div class="timeline-org">GlobalLogic India Pvt. Ltd., Noida, Uttar Pradesh</div>
+                        <ul class="timeline-desc">
+                            <li>Implemented analytics tests and modeling procedures to track global data dependency frameworks.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Role 5 -->
+                    <div class="timeline-item">
+                        <div class="timeline-meta">
+                            <span class="timeline-role">Senior Analyst</span>
+                            <span class="timeline-date">Year 2012 - Oct 2015</span>
+                        </div>
+                        <div class="timeline-org">Genpact India Private Limited., Gurugram, Haryana (Team Size: 6)</div>
+                        <ul class="timeline-desc">
+                            <li>Executed advanced data cleaning protocols including outlier detection methodologies using $IQR \times 1.5$ rules.</li>
+                            <li>Implemented deep parametric testing methodologies (z-test, t-test, ANOVA, Chi-square) alongside statistical modeling implementations (linear/logistic regression, decision trees, clustering).</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Projects Section -->
+            <section id="projects">
+                <h2 class="section-title"><i class="fa-solid fa-code-branch"></i> Selected Enterprise Deployments</h2>
+                <div class="projects-grid">
+                    
+                    <div class="project-card">
+                        <h3>Product Knowledge Assistant</h3>
+                        <p>Developed an enterprise-grade AI chatbot integrated with multiple heterogeneous data streams (structured databases, unstructured documents, PDFs, and video transcripts). Engineered a dynamic source-prioritization mechanism that ranks information based on intent and integrated an Office 365 RBAC permission governance matrix.</p>
+                    </div>
+
+                    <div class="project-card">
+                        <h3>Autonomous Web Research & Reporting Agent</h3>
+                        <p>Engineered an intelligent, autonomous AI agent capable of executing end-to-end online research and synthesizing comprehensive, structured reports. Leveraging advanced agentic workflows, the system independently navigates complex queries and evaluates source credibility.</p>
+                    </div>
+
+                    <div class="project-card">
+                        <h3>Automated Multimedia Content Classification System</h3>
+                        <p>Developed an AI-driven system to automatically categorize multi-modal content (video, audio, and text) based on embedded commercial context and advertisement types to enhance brand safety compliance and placement strategies.</p>
+                    </div>
+
+                    <div class="project-card">
+                        <h3>Chatbot for Contract Documents & Intelligent Search</h3>
+                        <p>Developed an AI-powered contract analysis system that extracts critical data points from large volumes of unstructured contract files. Converted documents into vector embeddings for indexing into high-speed retrieval pipelines utilizing OpenAI's language models.</p>
+                    </div>
+
+                    <div class="project-card">
+                        <h3>SQL Query Assistant</h3>
+                        <p>An LLM-powered utility engineered to assist database developers in generating advanced SQL transformation scripts and executing data extraction tasks starting directly from natural language prompts.</p>
+                    </div>
+
+                    <div class="project-card">
+                        <h3>Computer Vision SKU Detection & Recommendation Engine</h3>
+                        <p>Introduced an advanced computer vision solution capable of detecting and classifying retail products from real-world store images by SKU, category, variant, and size, matched with a velocity sales predictive engine.</p>
+                    </div>
+
+                    <div class="project-card">
+                        <h3>IoT Driver Behavior Analytics & Theft Detection</h3>
+                        <p>Engineered proprietary predictive scoring algorithms analyzing high-velocity telematics data from IoT sensors to evaluate driver performance patterns and isolate real-time fuel theft anomalies using statistical filtering algorithms.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Certifications Section -->
+            <section id="certifications">
+                <h2 class="section-title"><i class="fa-solid fa-certificate"></i> Credentials & Certifications</h2>
+                <div class="certifications-grid">
+                    <div class="cert-card"><i class="fa-solid fa-award"></i><div class="cert-info"><h4>Google Cloud Professional ML Engineer</h4><p>Aug 2023 - Aug 2025</p></div></div>
+                    <div class="cert-card"><i class="fa-solid fa-award"></i><div class="cert-info"><h4>Azure AI Engineer Associate</h4><p>June 2024 - June 2027</p></div></div>
+                    <div class="cert-card"><i class="fa-solid fa-award"></i><div class="cert-info"><h4>Google Cloud Associate Data Practitioner</h4><p>Nov 2024 - Nov 2027</p></div></div>
+                    <div class="cert-card"><i class="fa-solid fa-award"></i><div class="cert-info"><h4>Azure Data Scientist Associate</h4><p>Dec 2024 - Dec 2025</p></div></div>
+                    <div class="cert-card"><i class="fa-solid fa-award"></i><div class="cert-info"><h4>Microsoft - Agentic AI Accelerator</h4><p>July 2025</p></div></div>
+                    <div class="cert-card"><i class="fa-solid fa-award"></i><div class="cert-info"><h4>iLead & iLead Plus (LTIMindtree)</h4><p>Leadership & Team Handling</p></div></div>
+                </div>
+            </section>
+
+            <!-- Education Section -->
+            <section id="education">
+                <h2 class="section-title"><i class="fa-solid fa-graduation-cap"></i> Academic Foundation</h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-meta"><span class="timeline-role">M.Tech. (Artificial Intelligence and Machine Learning)</span><span class="timeline-date">2024 - Pursuing (Final Semester)</span></div>
+                        <div class="timeline-org">Birla Institute of Technology &amp; Science (BITS), Pilani | <strong>CGPA: 8.25</strong></div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-meta"><span class="timeline-role">Post-Graduation Diploma in Applied Statistics (PGDAST)</span><span class="timeline-date">2015 - 2016</span></div>
+                        <div class="timeline-org">Indira Gandhi National Open University (IGNOU), Delhi | <strong>Marks: 70%</strong></div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-meta"><span class="timeline-role">B.Tech. (Computer Science &amp; Engineering)</span><span class="timeline-date">2008 - 2012</span></div>
+                        <div class="timeline-org">Maharishi Dayanand University, Rohtak (Haryana) | <strong>Marks: 68%</strong></div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Simple Interactivity for Navigation Highlight -->
+    <script>
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-links a');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 150) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').includes(current)) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+
+    <footer>
+        <p>&copy; 2026 Nitesh Kumar. All Rights Reserved. Engineered using advanced AI and Data Architectures.</p>
+    </footer>
+
+</body>
+</html>
